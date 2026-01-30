@@ -131,6 +131,8 @@ export default function Home() {
               alt="Portrait of David Katunin"
               fill
               className="w-full h-full object-cover object-center sm:object-contain sm:origin-center sm:scale-95 sm:object-center sm:-translate-x-[20%] sm:translate-y-[6%]"
+              sizes="(min-width: 640px) 50vw, 100vw"
+              priority
             />
           </div>
           <div className="relative w-full flex-1 flex flex-col justify-center px-4 py-12 sm:absolute sm:inset-y-0 sm:right-0 sm:w-1/2 sm:h-full sm:px-6 sm:py-0 text-white bg-gradient-to-b from-[#0a0e27]/90 via-[#0a0e27]/70 to-[#0a0e27]/90 sm:bg-gradient-to-l sm:from-[#0a0e27]/60 sm:via-[#0a0e27]/30 sm:to-transparent z-10">
@@ -219,7 +221,7 @@ export default function Home() {
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                     <div className="">
                       <div className="flex flex-row gap-5">
-                        <Image src={exp.logo} alt="" width={56} height={56} className="w-14 h-14" />
+                        <Image src={exp.logo} alt="" width={56} height={56} className="w-14 h-14" sizes="56px" />
                         <div>
                           <h3 className="text-white mb-2">{exp.title}</h3>
                           <h4 className="text-[#00f5ff] mb-2">{exp.company}</h4>
@@ -340,6 +342,7 @@ export default function Home() {
                     fill
                     className={`w-full h-full object-cover transition-transform duration-500 ${project.comingSoon ? '' : 'group-hover:scale-110'}`}
                     style={project.comingSoon ? { filter: 'grayscale(30%) blur(2px)' } : {}}
+                    sizes="(min-width: 768px) 50vw, 100vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e27] via-[#0a0e27]/50 to-transparent"></div>
                 </div>
@@ -426,6 +429,7 @@ export default function Home() {
                     fill
                     className={`w-full h-full object-cover transition-transform duration-500 ${project.comingSoon ? '' : 'group-hover:scale-110'}`}
                     style={project.comingSoon ? { filter: 'grayscale(30%) blur(2px)' } : {}}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e27] to-transparent"></div>
                 </div>
@@ -503,6 +507,7 @@ export default function Home() {
                     alt={shoot.title}
                     fill
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(min-width: 768px) 33vw, 100vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-6 group-hover:translate-y-0 transition-transform duration-300">
