@@ -13,6 +13,16 @@ import Image from 'next/image';
 
 const experiences = [
   {
+    title: 'Software Developer',
+    logo: '/dpwLogo.png',
+    company: 'DP World',
+    period: 'Current',
+    description: 'Building and maintaining warehouse management systems for global logistics, optimizing inventory management and order fulfillment processes, while collaborating with cross-functional teams to implement new features and ensure system reliability.',
+    technologies: ['JavaScript', 'Progress OpenEdge', 'ABL', 'StarTeam'],
+    color: 'red',
+    current: true
+  },
+  {
     title: 'Software Developer Intern',
     logo: '/nordLogo.png',
     company: 'Nord Security',
@@ -229,8 +239,16 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 text-gray-400 text-sm">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.period}</span>
+                      {exp.current ? (
+                        <>
+
+                        </>
+                      ) : (
+                        <>
+                          <Calendar className="w-4 h-4" />
+                          <span>{exp.period}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                   <p className="text-gray-300 mb-4">{exp.description}</p>
@@ -279,8 +297,8 @@ export default function Home() {
               <div className="flex items-center space-x-2">
                 <div className="flex items-center justify-center w-5 h-5">
                   <svg viewBox="0 0 20 20" className="w-4 h-4">
-                    <circle cx="10" cy="10" r="5" fill="#0abdc6" />
-                    <circle cx="10" cy="10" r="5" fill="#0abdc6" opacity="0.5">
+                    <circle cx="10" cy="10" r="5" fill="red" />
+                    <circle cx="10" cy="10" r="5" fill="red" opacity="0.5">
                     </circle>
                   </svg>
                 </div>

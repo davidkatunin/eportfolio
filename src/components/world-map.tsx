@@ -29,12 +29,12 @@ const myDots = [
   {
     lat: 38,
     lng: -90,
-    color: "#0abdc6",
+    color: "red",
     icon: "circle",
     data: {
-      title: "Current Location",
-      description: "I'm currently living in Chicago, Illinois.",
-      image: "/usa.png",
+      title: "Chicago, Illinois",
+      description: "I'm currently a Software Developer at DP World",
+      image: "/dpwLogo.png",
     }
   },
   {
