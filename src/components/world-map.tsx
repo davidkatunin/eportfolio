@@ -49,16 +49,6 @@ const myDots = [
     }
   },
   {
-    lat: 23,
-    lng: 146,
-    icon: "calendar",
-    data: {
-      title: "Upcoming Trip",
-      description: "I'm going to Tokyo, Osaka, and Kyoto in Spring 2026.",
-      image: "/japan.png",
-    }
-  },
-  {
     lat: -61,
     lng: 154,
     color: "#ffc0cb",
