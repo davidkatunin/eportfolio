@@ -66,7 +66,7 @@ const projects = [
     image: 'https://lh3.googleusercontent.com/85QQTCDSLmNtpHwOVCrqsv4fl41s6O1tAxlsK3Dc4K2DXWSe4dha4lZvqS0L7qMDaJsWnvMk6SqWIktLzfXBTQOGBK8=s800-w800-h500',
     technologies: ['TypeScript', 'Chrome DevTools', 'TailwindCSS', 'Git'],
     github: 'https://github.com/davidkatunin/SDCE',
-    demo: 'https://chromewebstore.google.com/',
+    demo: 'https://chromewebstore.google.com/detail/stop-doomscrolling-chrome/ancpogmmgmebndhkbamfongpcgdepplb',
     featured: true
   },
   {
@@ -400,7 +400,7 @@ export default function Home() {
                           className="flex items-center gap-2 text-gray-300 hover:text-[#00f5ff] transition-colors"
                         >
                           <ExternalLink className="w-5 h-5" />
-                          <span className="text-sm">Live Demo</span>
+                          <span className="text-sm">Install Extension</span>
                         </a>
                       )}
                       {project.docs && project.docs !== '#' && (
