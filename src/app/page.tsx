@@ -7,18 +7,20 @@ import { SpiralCalendar } from "@/components/SpiralCalendar";
 import { ContactSection } from "@/components/ContactSection";
 import { FlagBadges } from "@/components/FlagBadges";
 import PoliceTape from "@/components/PoliceTape";
-import { MapPin, Terminal, Code2, Camera, Briefcase, Calendar, Code, ExternalLink, Github } from "lucide-react";
+import { LuMapPin, LuTerminal, LuCamera, LuBriefcase, LuCalendar, LuCode, LuExternalLink, LuGithub } from "react-icons/lu";
 import { motion } from 'motion/react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const experiences = [
   {
     title: 'Software Developer',
     logo: '/dpwLogo.png',
     company: 'DP World',
+    companyLink: 'https://dpworld.com',
     period: 'Current',
     description: 'Building and maintaining warehouse management systems for global logistics, optimizing inventory management and order fulfillment processes, while collaborating with cross-functional teams to implement new features and ensure system reliability.',
-    technologies: ['JavaScript', 'Progress OpenEdge', 'ABL', 'StarTeam'],
+    technologies: ['Progress OpenEdge', 'JavaScript', 'ABL', 'StarTeam'],
     color: 'red',
     current: true
   },
@@ -26,6 +28,7 @@ const experiences = [
     title: 'Software Developer Intern',
     logo: '/nordLogo.png',
     company: 'Nord Security',
+    companyLink: 'https://nordsecurity.com',
     period: 'June 2025 - September 2025',
     description: 'Built a full-stack contract renewal dashboard using Next.js, PostgreSQL, and AWS, designing the data schema and UI/UX, automating renewal workflows and Jira ticket generation, and leveraging AI tools for efficient development and debugging.',
     technologies: ['Python', 'TypeScript', 'AWS', 'PostgreSQL', 'Docker'],
@@ -35,6 +38,7 @@ const experiences = [
     title: 'Software Engineer Intern',
     logo: '/aubotLogo.png',
     company: 'Aubot',
+    companyLink: 'https://aubot.com',
     period: 'January 2025 - March 2025',
     description: 'Reviewed and enhanced advanced Python and Java curriculum, authoring clear explanations and solutions for data-structure concepts while identifying content gaps and collaborating with the team to improve overall course quality.',
     technologies: ['Java', 'Python'],
@@ -44,6 +48,7 @@ const experiences = [
     title: 'Software Developer Intern',
     logo: '/nordLogo.png',
     company: 'Nord Security',
+    companyLink: 'https://nordsecurity.com',
     period: 'June 2024 - August 2024',
     description: 'Developed a secure internal ESG dashboard using AWS services, reducing software costs and improving reporting efficiency, while implementing automated renewal alerts and strengthening code quality through tooling, reviews, and AI-assisted development.',
     technologies: ['Python', 'TypeScript', 'AWS', 'PostgreSQL', 'Docker'],
@@ -53,20 +58,20 @@ const experiences = [
 
 const projects = [
   {
-    title: 'MediaVault',
-    description: 'Full-stack web app built with the Django framework, enabling users to log, rate, and discover movies, TV shows, books, and video games all in one place.',
-    image: 'https://images.unsplash.com/photo-1763198302381-ebffcec5410f?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'REST APIs'],
-    docs: 'https://www.linkedin.com/in/david-katunin-783108197/overlay/1757638124532/single-media-viewer/?profileId=ACoAAC4ctlMBpl57nE5o6ZwpWxNfYXb0XRGOpbM',
-    featured: true
-  },
-  {
     title: 'S.D.C.E',
     description: 'Productivity Chrome extension that tracks browser activity, resets daily stats, and manages streaks using JavaScript and Chrome Storage.',
     image: 'https://lh3.googleusercontent.com/85QQTCDSLmNtpHwOVCrqsv4fl41s6O1tAxlsK3Dc4K2DXWSe4dha4lZvqS0L7qMDaJsWnvMk6SqWIktLzfXBTQOGBK8=s800-w800-h500',
     technologies: ['TypeScript', 'Chrome DevTools', 'TailwindCSS', 'Git'],
     github: 'https://github.com/davidkatunin/SDCE',
     demo: 'https://chromewebstore.google.com/detail/stop-doomscrolling-chrome/ancpogmmgmebndhkbamfongpcgdepplb',
+    featured: true
+  },
+  {
+    title: 'MediaVault',
+    description: 'Full-stack web app built with the Django framework, enabling users to log, rate, and discover movies, TV shows, books, and video games all in one place.',
+    image: 'https://images.unsplash.com/photo-1763198302381-ebffcec5410f?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'REST APIs'],
+    docs: 'https://www.linkedin.com/in/david-katunin-783108197/overlay/1757638124532/single-media-viewer/?profileId=ACoAAC4ctlMBpl57nE5o6ZwpWxNfYXb0XRGOpbM',
     featured: true
   },
   {
@@ -92,22 +97,11 @@ const projects = [
 
 const photoshoots = [
   {
-    title: 'Cities Gallery',
-    description: 'A gallery of my cities and architecture shots across America and Europe',
-    image: '/images/DSC00824.jpg',
-    category: 'Cities & Architecture'
-  },
-  {
-    title: 'Peoples Gallery',
-    description: 'A gallery of portraits I have shot of friends and family over the years.',
-    image: '/images/DSC00807.jpg',
-    category: 'People & Portraits'
-  },
-  {
-    title: 'Joninės Gallery',
-    description: 'A gallery of my time in Kernavė 2024, during Joninės.',
-    image: '/images/DSC00180.jpg',
-    category: 'Events'
+    title: 'Japan 2026',
+    description: 'A gallery of my travel across Japan with my friends in early 2026.',
+    image: '/images/japan2026Thumbnail.jpg',
+    link: '/photography/japan2026/',
+    category: 'Travel'
   }
 ];
 
@@ -149,7 +143,7 @@ export default function Home() {
             <div className="relative z-10 max-w-6xl mx-auto w-full sm:px-6 sm:py-20 sm:pt-24 sm:-translate-y-[22px]">
               <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-4 sm:mb-6 sm:justify-start">
                 <div className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-[#050816] border border-gray-800">
-                  <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00f5ff]" />
+                  <LuMapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00f5ff]" />
                   <span className="text-gray-300 text-xs sm:text-sm">
                     Based in
                   </span>
@@ -157,7 +151,7 @@ export default function Home() {
                 <FlagBadges />
               </div>
               <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 justify-center sm:justify-start">
-                <Terminal className="w-5 h-5 sm:w-6 sm:h-6 text-[#00f5ff]" />
+                <LuTerminal className="w-5 h-5 sm:w-6 sm:h-6 text-[#00f5ff]" />
                 <span className="text-[#00f5ff] tracking-wider uppercase text-xs sm:text-sm text-center sm:text-left">Full Stack Developer & Visual Artist</span>
               </div>
               <h1 className="mb-4 sm:mb-6 text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-center sm:text-left">
@@ -170,11 +164,11 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-12 justify-center sm:justify-start">
                 <div className="flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-[#050816] border border-[#00f5ff]/30 rounded cyber-glow-cyan">
-                  <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#00f5ff]" />
+                  <LuCode className="w-4 h-4 sm:w-5 sm:h-5 text-[#00f5ff]" />
                   <span className="text-sm sm:text-base text-[#00f5ff]">Software Engineer</span>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-[#050816] border border-[#ff006e]/30 rounded cyber-glow-pink">
-                  <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-[#ff006e]" />
+                  <LuCamera className="w-4 h-4 sm:w-5 sm:h-5 text-[#ff006e]" />
                   <span className="text-sm sm:text-base text-[#ff006e]">Photographer</span>
                 </div>
               </div>
@@ -215,7 +209,7 @@ export default function Home() {
         <section id="experience" className="pb-20 relative">
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex items-center gap-3 mb-4">
-              <Briefcase className="w-6 h-6 text-[#00f5ff]" />
+              <LuBriefcase className="w-6 h-6 text-[#00f5ff]" />
               <span className="text-[#00f5ff] tracking-wider uppercase text-md">Career Journey</span>
             </div>
             <h2 className="mb-16 text-white text-5xl font-bold">Work Experience</h2>
@@ -234,18 +228,26 @@ export default function Home() {
                         <Image src={exp.logo} alt="" width={56} height={56} className="w-14 h-14" sizes="56px" />
                         <div>
                           <h3 className="text-white mb-2">{exp.title}</h3>
-                          <h4 className="text-[#00f5ff] mb-2">{exp.company}</h4>
+                          <Link href={exp.companyLink} className="text-[#00f5ff] mb-2" target="_blank" rel="noopener noreferrer">
+                            {exp.company}
+                          </Link>
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 text-gray-400 text-sm">
                       {exp.current ? (
                         <>
-
+                          <span className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+                          </span>
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-red-500">
+                            LIVE
+                          </span>
                         </>
                       ) : (
                         <>
-                          <Calendar className="w-4 h-4" />
+                          <LuCalendar className="w-4 h-4" />
                           <span>{exp.period}</span>
                         </>
                       )}
@@ -273,7 +275,7 @@ export default function Home() {
             <section className="pt-20 relative overflow-hidden">
               <div className="mx-auto">
                 <div className="flex items-center gap-3 mb-4">
-                  <MapPin className="w-6 h-6 text-[#00f5ff]" />
+                  <LuMapPin className="w-6 h-6 text-[#00f5ff]" />
                   <span className="text-[#00f5ff] tracking-wider uppercase text-sm">Global Experience</span>
                 </div>
                 <h2 className="mb-8 text-white text-5xl font-bold">Where I&apos;ve Worked</h2>
@@ -331,7 +333,7 @@ export default function Home() {
         <section className="py-20 max-w-6xl mx-auto px-4 text-start" id="projects">
           <div className="mx-auto">
             <div className="flex items-center gap-3 mb-4">
-              <Code className="w-6 h-6 text-[#00f5ff]" />
+              <LuCode className="w-6 h-6 text-[#00f5ff]" />
               <span className="text-[#00f5ff] tracking-wider uppercase text-sm">Portfolio</span>
             </div>
             <h2 className="mb-8 text-white text-5xl font-bold">Featured Projects</h2>
@@ -388,7 +390,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 text-gray-300 hover:text-[#00f5ff] transition-colors"
                         >
-                          <Github className="w-5 h-5" />
+                          <LuGithub className="w-5 h-5" />
                           <span className="text-sm">Code</span>
                         </a>
                       )}
@@ -399,7 +401,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 text-gray-300 hover:text-[#00f5ff] transition-colors"
                         >
-                          <ExternalLink className="w-5 h-5" />
+                          <LuExternalLink className="w-5 h-5" />
                           <span className="text-sm">Install Extension</span>
                         </a>
                       )}
@@ -410,7 +412,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 text-gray-300 hover:text-[#00f5ff] transition-colors"
                         >
-                          <ExternalLink className="w-5 h-5" />
+                          <LuExternalLink className="w-5 h-5" />
                           <span className="text-sm">Docs</span>
                         </a>
                       )}
@@ -425,7 +427,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {projects.filter(p => !p.featured).map((project, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 className={`group relative overflow-hidden bg-[#0a0e27] border border-gray-800 hover:border-[#8338ec]/50 transition-all duration-300 ${project.comingSoon ? 'opacity-60' : ''}`}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -465,7 +467,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="text-gray-400 hover:text-[#8338ec] transition-colors"
                         >
-                          <Github className="w-5 h-5" />
+                          HERE
                         </a>
                       )}
                       {project.demo && project.demo !== '#' && (
@@ -475,7 +477,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="text-gray-400 hover:text-[#8338ec] transition-colors"
                         >
-                          <ExternalLink className="w-5 h-5" />
+                          <LuExternalLink className="w-5 h-5" />
                         </a>
                       )}
                       {project.docs && project.docs !== '#' && (
@@ -485,7 +487,7 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="text-gray-400 hover:text-[#8338ec] transition-colors"
                         >
-                          <ExternalLink className="w-5 h-5" />
+                          <LuExternalLink className="w-5 h-5" />
                         </a>
                       )}
                     </div>
@@ -500,7 +502,7 @@ export default function Home() {
         <section className="py-20 max-w-6xl mx-auto px-4 text-start">
           <div className="mx-auto">
             <div className="flex items-center gap-3 mb-4">
-              <Camera className="w-6 h-6 text-[#ff006e]" />
+              <LuCamera className="w-6 h-6 text-[#ff006e]" />
               <span className="text-[#ff006e] tracking-wider uppercase text-sm">Visual Stories</span>
             </div>
             <h2 className="mb-8 text-white text-5xl font-bold">Photography</h2>
@@ -508,37 +510,53 @@ export default function Home() {
               A selection of photography projects showcasing my work across different subjects, locations, and moments.           
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className={photoshoots.length > 3
+            ? "flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"
+            : `grid grid-cols-1 ${photoshoots.length === 2 ? "md:grid-cols-2" : photoshoots.length === 3 ? "md:grid-cols-3" : ""} gap-6`
+          }>
             {photoshoots.map((shoot, index) => (
               <motion.div 
-                key={index}
-                className="group relative overflow-hidden bg-[#050816] border border-gray-800 hover:border-[#ff006e]/50 transition-all duration-300"
+                key={`${shoot.link}-${index}`}
+                className={photoshoots.length > 3
+                  ? "w-[85%] shrink-0 snap-start sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(33.333%_-_1rem)]"
+                  : ""}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 whileHover={{ y: -10 }}
               >
-                <div className="relative h-80 overflow-hidden">
-                  <Image 
-                    src={shoot.image} 
-                    alt={shoot.title}
-                    fill
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-6 group-hover:translate-y-0 transition-transform duration-300">
-                    <span className="inline-block px-3 py-1 text-xs bg-[#ff006e] text-white mb-3">
-                      {shoot.category}
-                    </span>
-                    <h4 className="text-white mb-2">{shoot.title}</h4>
-                    <p className="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                      {shoot.description}
-                    </p>
+                <Link
+                  href={shoot.link}
+                  className="group relative block overflow-hidden border border-gray-800 bg-[#050816] transition-all duration-300 hover:border-[#ff006e]/50"
+                >
+                  <div className={`relative ${photoshoots.length === 1 ? "h-80 md:h-[28rem]" : "h-80"} overflow-hidden`}>
+                    <Image 
+                      src={shoot.image} 
+                      alt={shoot.title}
+                      fill
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      sizes={photoshoots.length === 1
+                        ? "100vw"
+                        : photoshoots.length === 2
+                          ? "(min-width: 768px) 50vw, 100vw"
+                          : photoshoots.length > 3
+                            ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
+                            : "(min-width: 768px) 33vw, 100vw"}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-6 group-hover:translate-y-0 transition-transform duration-300">
+                      <span className="inline-block px-3 py-1 text-xs bg-[#ff006e] text-white mb-3">
+                        {shoot.category}
+                      </span>
+                      <h4 className="text-white mb-2">{shoot.title}</h4>
+                      <p className="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                        {shoot.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="absolute top-0 left-0 w-full h-1 bg-[#ff006e] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute top-0 left-0 w-full h-1 bg-[#ff006e] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </Link>
               </motion.div>
             ))}
           </div>

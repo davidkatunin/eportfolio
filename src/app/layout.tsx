@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { impact } from "../../public/fonts";
 import Navbar from "@/components/Navbar";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,6 +50,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   );

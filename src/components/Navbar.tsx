@@ -1,11 +1,13 @@
 "use client";
 
-import { Code2, Camera, Home } from "lucide-react";
+import { LuCamera } from "react-icons/lu";
+import { FaHome } from "react-icons/fa";
+import { FaCode } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = `/${usePathname().split("/")[1] ?? ""}`;
 
   const linkClasses = (href: string) =>
     `flex gap-2 items-center transition-colors duration-200 ${
@@ -31,32 +33,38 @@ export default function Navbar() {
         </button>
         <ul className="hidden lg:flex flex-row justify-between gap-8 lg:gap-12 text-md lg:text-lg font-light">
           <li className={linkClasses("/")}>
-            <Home className="w-5 h-5"/>
-            <Link href="/">Home</Link>
+            <Link href="/" className="flex items-center gap-2">
+              <FaHome className="w-5 h-5"/>
+              Home
+            </Link>
           </li>
           <li className={linkClasses("/swe")}>
-            <Code2 className="w-5 h-5"/>
-            <Link href="/swe">Software Engineer</Link>
+            <Link href="/swe" className="flex items-center gap-2">
+              <FaCode className="w-5 h-5"/>
+              Software Engineering
+            </Link>
           </li>
           <li className={linkClasses("/photography")}>
-            <Camera className="w-5 h-5"/>
-            <Link href="/photography">Photography</Link>
+            <Link href="/photography" className="flex items-center gap-2">
+              <LuCamera className="w-5 h-5"/>
+              Photography
+            </Link>
           </li>
         </ul>
         <ul className="lg:hidden flex flex-row gap-6 items-center">
           <li>
             <Link href="/" className={linkClasses("/")}>
-              <Home className="w-5 h-5"/>
+              <FaHome className="w-5 h-5"/>
             </Link>
           </li>
           <li>
             <Link href="/swe" className={linkClasses("/swe")}>
-              <Code2 className="w-5 h-5"/>
+              <FaCode className="w-5 h-5"/>
             </Link>
           </li>
           <li>
             <Link href="/photography" className={linkClasses("/photography")}>
-              <Camera className="w-5 h-5"/>
+              <LuCamera className="w-5 h-5"/>
             </Link>
           </li>
         </ul>

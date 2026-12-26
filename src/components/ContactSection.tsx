@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Github, Linkedin, Send, Instagram } from "lucide-react";
+import { LuMail, LuGithub, LuLinkedin, LuSend, LuInstagram } from "react-icons/lu";
 import { useState, useEffect } from "react";
 import { AlertPopup } from "@/components/AlertPopup";
 
@@ -63,7 +63,7 @@ export function ContactSection() {
     <section className="py-20 relative bg-[#050816]">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex items-center gap-3 mb-4">
-          <Send className="w-6 h-6 text-[#00f5ff]" />
+          <LuSend className="w-6 h-6 text-[#00f5ff]" />
           <span className="text-[#00f5ff] tracking-wider uppercase text-sm">
             Get In Touch
           </span>
@@ -77,7 +77,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div className="space-y-6">
             <div className="p-6 bg-[#0a0e27] border border-gray-800 transition-colors hover:border-[#00f5ff]/50">
-              <Mail className="w-8 h-8 text-[#00f5ff] mb-4" />
+              <LuMail className="w-8 h-8 text-[#00f5ff] mb-4" />
               <h4 className="text-white mb-2">Email</h4>
               <a
                 href="mailto:davidkatunin@gmail.com"
@@ -95,21 +95,21 @@ export function ContactSection() {
                   href="https://github.com/davidkatunin"
                   className="w-10 h-10 flex items-center justify-center border border-gray-700 hover:border-[#00f5ff] hover:text-[#00f5ff] transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5"
                 >
-                  <Github className="w-5 h-5" />
+                  <LuGithub className="w-5 h-5" />
                 </a>
                 <a
                   target="_"
                   href="https://www.linkedin.com/in/david-katunin-783108197/"
                   className="w-10 h-10 flex items-center justify-center border border-gray-700 hover:border-[#00f5ff] hover:text-[#00f5ff] transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <LuLinkedin className="w-5 h-5" />
                 </a>
                 <a
                   target="_"
                   href="https://www.instagram.com/dova.visuals/"
                   className="w-10 h-10 flex items-center justify-center border border-gray-700 hover:border-[#00f5ff] hover:text-[#00f5ff] transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <LuInstagram className="w-5 h-5" />
                 </a>
               </div>
             </div>
@@ -169,7 +169,7 @@ export function ContactSection() {
       </div>
 
       <div className="text-center pt-8 border-t border-gray-800">
-        <p className="text-gray-400">© 2026 David Katunin</p>
+        <p className="text-gray-400">© 2027 David Katunin</p>
       </div>
 
       <AlertPopup

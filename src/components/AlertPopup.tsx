@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { CheckCircle, XCircle, X } from "lucide-react";
+import { LuCircleCheck, LuCircleX, LuX } from "react-icons/lu";
 import { useState, useEffect } from "react";
 
 type AlertPopupProps = {
@@ -38,7 +38,7 @@ export function AlertPopup({
 
   const isSuccess = variant === "success";
   const borderColor = isSuccess ? "#3ddc84" : "#ff006e";
-  const Icon = isSuccess ? CheckCircle : XCircle;
+  const Icon = isSuccess ? LuCircleCheck : LuCircleX;
 
   return (
     <div className="fixed bottom-6 right-6 p-0 pointer-events-none z-50">
@@ -89,7 +89,7 @@ export function AlertPopup({
                 onClose?.();
               }}
             >
-              <X className="w-5 h-5" />
+              <LuX className="w-5 h-5" />
             </motion.button>
           </div>
           <div
