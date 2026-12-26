@@ -32,7 +32,7 @@ export default function PhotographyPage() {
               {
                 title: "Japan 2026",
                 slug: "japan2026",
-                image: "/images/japan2026Thumbnail.JPG",
+                image: "/images/japan2026Thumbnail.jpg",
               }
             ].map((gallery) => (
               <a
